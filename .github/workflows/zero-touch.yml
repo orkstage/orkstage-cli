@@ -1,0 +1,18 @@
+# Caller for the shared zero-touch release flow: see orkstage/.github, .github/workflows/zero-touch.yml.
+name: Zero touch
+
+on:
+  push:
+    branches: [main]
+  # The release window: the version PR merges, and the release follows, when this runs.
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flow:
+    uses: orkstage/.github/.github/workflows/zero-touch.yml@main
+    secrets: inherit
